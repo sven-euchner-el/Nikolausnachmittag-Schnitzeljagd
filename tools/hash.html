@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lösungs-Hash erzeugen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>Lösungs-Hash erzeugen</h1>
+    <div class="karte">
+      <p>Für die Orga: Station wählen, Lösung eintragen, den Hash in
+         <code>stationen.js</code> bei <code>loesungHash</code> einfügen.</p>
+      <form id="f">
+        <label for="station">Station</label>
+        <select id="station" style="width:100%;padding:12px;margin-bottom:12px;font:inherit"></select>
+        <label for="loesung">Lösung</label>
+        <input id="loesung" type="text" autocomplete="off" required>
+        <button type="submit">Hash berechnen</button>
+      </form>
+      <p><textarea id="out" readonly rows="3" style="width:100%;font-family:monospace"></textarea></p>
+    </div>
+  </main>
+
+  <script src="../stationen.js"></script>
+  <script src="../helfer.js"></script>
+  <script>
+    const sel = document.getElementById("station");
+    for (const s of STATIONEN) sel.add(new Option(`${s.nr}: ${s.titel} (${s.id})`, s.id));
+
+    document.getElementById("f").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const wert = normalisiere(document.getElementById("loesung").value);
+      document.getElementById("out").value = await sha256(sel.value + ":" + wert);
+    });
+  </script>
+</body>
+</html>

@@ -1,1 +1,69 @@
-# Nikolausnachmittag-Schnitzeljagd
+# Schnitzeljagd 🚧 Work in Progress
+
+Statische Website für eine Schnitzeljagd mit 6 Stationen. Jede Station hat
+einen QR-Code, der die Seite mit dem Rätsel öffnet. Kein Server, keine
+Datenbank, es wird nichts gespeichert.
+
+## Struktur
+
+```
+schnitzeljagd/
+├── index.html        Einzige Seite – zeigt je nach ?s=<id> die passende Station
+├── stationen.js      ★ Inhalte: Rätsel, Hinweise, Lösungs-Hashes  (hier arbeiten)
+├── app.js            Logik (Station anzeigen, Hinweise, Lösung prüfen)
+├── helfer.js         Hash-Funktion + Normalisierung der Eingabe
+├── style.css         Aussehen
+├── tools/
+│   └── hash.html     Orga-Werkzeug: Lösung → Hash für stationen.js
+└── .nojekyll         Sagt GitHub Pages: Dateien unverändert ausliefern
+```
+
+## Stationen & URLs
+
+| Nr | ID       | URL (nach Veröffentlichung) |
+|----|----------|-----------------------------|
+| 1  | `xy0t1g` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=xy0t1g` |
+| 2  | `at9pzp` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=at9pzp` |
+| 3  | `nwqm7m` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=nwqm7m` |
+| 4  | `n28azc` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=n28azc` |
+| 5  | `1ufqqk` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1ufqqk` |
+| 6  | `1zdk3r` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1zdk3r` |
+
+> ⚠️ Die IDs stecken in den QR-Codes. Nach dem Drucken nicht mehr ändern.
+> Texte, Hinweise und Lösungen dürfen jederzeit geändert werden.
+
+## Inhalte bearbeiten
+
+1. In `stationen.js` Titel, Text, Hinweise und `weiter`-Text eintragen.
+2. Lösung festlegen: `tools/hash.html` öffnen, Station wählen, Lösung
+   eingeben, Hash kopieren und bei `loesungHash` einfügen.
+   Groß-/Kleinschreibung und Leerzeichen am Rand sind egal.
+3. Station ohne Eingabe: `eingabe: null` setzen – dann wird der
+   `weiter`-Text sofort angezeigt.
+
+Aktuell ist überall die Platzhalter-Lösung **1234** hinterlegt.
+
+## Lokal testen
+
+```bash
+cd schnitzeljagd && python3 -m http.server 8000
+```
+
+Dann `http://localhost:8000/?s=xy0t1g` öffnen.
+(Über `localhost` statt `file://` öffnen – die Hash-Funktion des Browsers
+braucht einen „sicheren Kontext“.)
+
+## Veröffentlichen (GitHub Pages)
+
+1. Repository auf GitHub anlegen (öffentlich) und Dateien pushen.
+2. *Settings → Pages → Source:* „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
+3. Nach ~1 Minute ist die Seite unter `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/` erreichbar.
+
+## TODO
+
+- [ ] Rätsel und Hinweise für alle 6 Stationen
+- [ ] Echte Lösungen hashen und eintragen
+- [ ] `weiter`-Texte: wo hängt der nächste Code?
+- [ ] Titel / Farben / evtl. Logo
+- [ ] QR-Codes erzeugen und drucken
+- [ ] Testlauf mit dem Handy vor Ort
