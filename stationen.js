@@ -152,7 +152,7 @@ const SEITEN = [
       <ol>
         <li>Jedes Wichtel-Team braucht einen Erwachsenen, am besten jemanden, der sich hier im Haus ein bisschen auskennt.</li>
         <li>Ein Handy mit QR-Scanner (Kamera) muss dabei sein, denn an jeder Station wartet ein QR-Code.</li>
-        <li>Nehmt euch einen Karton, faltet ihn auf und klebt euren Beleg drauf.</li>
+        <li>Nehmt euch einen Karton und klebt euren Beleg drauf.</li>
         <li>Die Packliste liegt daneben. Darauf steht, was ihr an jeder Station holen müsst. Nehmt genau so viel, wie draufsteht, zählt nach und hakt ab.</li>
         <li>An jeder Station verrät euch ein Rätsel, wo es weitergeht.</li>
         <li>Für die Erwachsenen gibt es nebenbei an jeder Station eine kleine SuPCIS-Frage. Mitraten ist freiwillig.</li>
