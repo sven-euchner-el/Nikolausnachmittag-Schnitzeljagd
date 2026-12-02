@@ -2,7 +2,7 @@
 
 Statische Website für eine Schnitzeljagd mit 6 Stationen. Jede Station hat
 einen QR-Code, der die Seite mit dem Rätsel öffnet. Kein Server, keine
-Datenbank, es wird nichts gespeichert.
+Datenbank. Der Punktestand liegt nur im Browser des jeweiligen Handys.
 
 ## Struktur
 
@@ -44,6 +44,13 @@ schnitzeljagd/
 Das Rätsel (`text`) ist sofort sichtbar. Die SuPCIS-Frage darunter ist
 freiwillig und schaltet nichts frei (`weiter: null`). Bei Auswahlfragen
 (`typ: "auswahl"`) ist die Lösung der Buchstabe, z. B. `B`.
+
+## Punkte
+
+Für jede SuPCIS-Frage, die beim ersten Versuch richtig ist, gibt es einen
+Punkt. Sind alle Fragen beantwortet, erscheint das Ergebnis zum Vorzeigen.
+Spielstand auf einem Handy löschen (z. B. nach dem Testlauf):
+`https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?reset`
 
 ## Lokal testen
 

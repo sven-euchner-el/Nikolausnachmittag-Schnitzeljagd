@@ -6,7 +6,17 @@
   const params = new URLSearchParams(location.search);
   const id = (params.get("s") || "").trim().toLowerCase();
 
+  // Spielstand: { <id>: { versuche: ["A", "B"], geloest: true } }
+  // Liegt nur im Browser des Handys und gilt für alle Tabs.
+  const SPEICHER = "nikolaus-schnitzeljagd";
+  let stand = {}; // Ersatz, falls der Browser nichts speichern darf
+
   document.title = TITEL;
+
+  // Für die Orga: ?reset löscht den Spielstand auf diesem Handy.
+  if (params.has("reset")) {
+    try { localStorage.removeItem(SPEICHER); } catch (e) { /* egal */ }
+  }
 
   if (!id) return zeigeStart();
   const station = STATIONEN.find((s) => s.id === id);
@@ -21,7 +31,10 @@
       <div class="karte">
         <!-- TODO: Begrüßungstext für Leute, die ohne QR-Code auf die Seite kommen -->
         Scannt den QR-Code an einer Station, um das Rätsel zu sehen.
-      </div>`;
+      </div>
+      <div id="punkte"></div>`;
+    zeigePunkte();
+    window.addEventListener("storage", () => zeigePunkte());
   }
 
   function zeigeUnbekannt() {
@@ -39,13 +52,57 @@
       <div class="karte raetsel"><h2>Wo geht es weiter?</h2>${st.text}</div>
       <div id="hinweise"></div>
       <div id="eingabe"></div>
-      <div id="weiter"></div>`;
+      <div id="weiter"></div>
+      <div id="punkte"></div>`;
 
     baueHinweise(st);
 
     if (st.eingabe && st.eingabe.typ === "auswahl") baueAuswahl(st);
     else if (st.eingabe) baueEingabe(st);
     else zeigeWeiter(st);
+
+    zeigePunkte(st);
+  }
+
+  // ---------------------------------------------------------
+  // Punkte: 1 Punkt, wenn die Frage beim ersten Versuch richtig war
+
+  function ladeStand() {
+    try { stand = JSON.parse(localStorage.getItem(SPEICHER)) || {}; } catch (e) { /* stand behalten */ }
+    return stand;
+  }
+
+  function speichereStand() {
+    try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { /* nur in dieser Seite */ }
+  }
+
+  function zeigePunkte(st) {
+    ladeStand();
+    const box = document.getElementById("punkte");
+    const fragen = STATIONEN.filter((s) => s.eingabe && s.eingabe.typ === "auswahl");
+    const geloest = fragen.filter((s) => stand[s.id] && stand[s.id].geloest);
+    const punkte = geloest.filter((s) => stand[s.id].versuche.length === 1).length;
+    const offen = fragen.filter((s) => !geloest.includes(s));
+    const platz = (s) => s.titel.split(" – ")[0];
+    const fertig = offen.length === 0;
+
+    const felder = fragen.map((s) => {
+      const e = stand[s.id];
+      const [klasse, zeichen] = !e || !e.geloest ? ["", "·"]
+        : e.versuche.length === 1 ? ["punkt", "★"] : ["ohne", "✓"];
+      return `<li class="${klasse}"><span>${zeichen}</span>${platz(s)}</li>`;
+    }).join("");
+
+    box.className = "karte punkte" + (fertig ? " fertig" : "");
+    box.innerHTML = `
+      <h2>${fertig ? "Geschafft! Euer Ergebnis" : "Eure Punkte"}</h2>
+      <div class="zahl">${punkte} <small>von ${fragen.length}</small></div>
+      <ul>${felder}</ul>
+      <p>${fertig
+        ? "Zeigt diese Seite vor und vergleicht eure Punkte mit den anderen!"
+        : st && st.nr === ANZAHL_STATIONEN
+          ? `Noch offen: ${offen.map(platz).join(", ")}`
+          : "★ = beim ersten Versuch richtig"}</p>`;
   }
 
   function baueHinweise(st) {
@@ -129,23 +186,41 @@
       const knopf = document.createElement("button");
       knopf.type = "button";
       knopf.className = "sekundaer option";
+      knopf.dataset.buchstabe = buchstabe;
       knopf.textContent = `${buchstabe}) ${text}`;
       knopf.addEventListener("click", async () => {
         const hash = await sha256(st.id + ":" + normalisiere(buchstabe));
-        if (hash === st.eingabe.loesungHash) {
-          meldung.className = "meldung ok";
-          meldung.textContent = "Richtig!";
-          knopf.classList.add("richtig");
-          liste.querySelectorAll("button").forEach((b) => (b.disabled = true));
-          zeigeWeiter(st);
-        } else {
-          meldung.className = "meldung err";
-          meldung.textContent = "Leider falsch – versucht es noch einmal.";
-          knopf.disabled = true;
+        // Frisch laden: Die Frage kann in einem anderen Tab beantwortet sein.
+        ladeStand();
+        const e = stand[st.id] || (stand[st.id] = { versuche: [], geloest: false });
+        if (!e.geloest && !e.versuche.includes(buchstabe)) {
+          e.versuche.push(buchstabe);
+          e.geloest = hash === st.eingabe.loesungHash;
+          speichereStand();
         }
+        zeigeAntworten();
+        zeigePunkte(st);
+        if (e.geloest) zeigeWeiter(st);
       });
       liste.append(knopf);
     });
+
+    function zeigeAntworten() {
+      const e = ladeStand()[st.id] || { versuche: [], geloest: false };
+      const letzte = e.versuche[e.versuche.length - 1];
+      liste.querySelectorAll("button").forEach((b) => {
+        b.disabled = e.geloest || e.versuche.includes(b.dataset.buchstabe);
+        b.classList.toggle("richtig", e.geloest && b.dataset.buchstabe === letzte);
+      });
+      meldung.className = "meldung" + (e.geloest ? " ok" : letzte ? " err" : "");
+      meldung.textContent = e.geloest
+        ? (e.versuche.length === 1 ? "Richtig! Das gibt einen Punkt ★" : "Richtig! Punkte gibt es nur beim ersten Versuch.")
+        : letzte ? "Leider falsch – versucht es noch einmal." : "";
+    }
+
+    zeigeAntworten();
+    if ((stand[st.id] || {}).geloest) zeigeWeiter(st);
+    window.addEventListener("storage", () => { zeigeAntworten(); zeigePunkte(st); });
   }
 
   function zeigeWeiter(st) {
