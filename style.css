@@ -80,3 +80,9 @@ form input:focus { outline: none; border-color: var(--accent); }
   border: 2px solid var(--ok);
 }
 .weiter h2 { margin: 0 0 8px; color: var(--ok); font-size: 1.2rem; }
+
+.karte h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--accent); }
+.raetsel { font-size: 1.25rem; }
+.frage { margin: 0 0 12px; }
+.option { text-align: left; margin-bottom: 10px; }
+.option.richtig { opacity: 1; background: var(--ok); border-color: var(--ok); color: #fff; }

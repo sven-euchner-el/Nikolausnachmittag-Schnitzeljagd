@@ -1,4 +1,4 @@
-# Schnitzeljagd 🚧 Work in Progress
+# Schnitzeljagd
 
 Statische Website für eine Schnitzeljagd mit 6 Stationen. Jede Station hat
 einen QR-Code, der die Seite mit dem Rätsel öffnet. Kein Server, keine
@@ -20,14 +20,14 @@ schnitzeljagd/
 
 ## Stationen & URLs
 
-| Nr | ID       | URL (nach Veröffentlichung) |
-|----|----------|-----------------------------|
-| 1  | `xy0t1g` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=xy0t1g` |
-| 2  | `at9pzp` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=at9pzp` |
-| 3  | `nwqm7m` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=nwqm7m` |
-| 4  | `n28azc` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=n28azc` |
-| 5  | `1ufqqk` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1ufqqk` |
-| 6  | `1zdk3r` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1zdk3r` |
+| Platz | ID       | URL (nach Veröffentlichung) |
+|-------|----------|-----------------------------|
+| WL-01 | `xy0t1g` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=xy0t1g` |
+| WL-02 | `at9pzp` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=at9pzp` |
+| WL-03 | `nwqm7m` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=nwqm7m` |
+| WL-04 | `n28azc` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=n28azc` |
+| WL-05 | `1ufqqk` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1ufqqk` |
+| WL-06 | `1zdk3r` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1zdk3r` |
 
 > ⚠️ Die IDs stecken in den QR-Codes. Nach dem Drucken nicht mehr ändern.
 > Texte, Hinweise und Lösungen dürfen jederzeit geändert werden.
@@ -41,7 +41,9 @@ schnitzeljagd/
 3. Station ohne Eingabe: `eingabe: null` setzen – dann wird der
    `weiter`-Text sofort angezeigt.
 
-Aktuell ist überall die Platzhalter-Lösung **1234** hinterlegt.
+Das Rätsel (`text`) ist sofort sichtbar. Die SuPCIS-Frage darunter ist
+freiwillig und schaltet nichts frei (`weiter: null`). Bei Auswahlfragen
+(`typ: "auswahl"`) ist die Lösung der Buchstabe, z. B. `B`.
 
 ## Lokal testen
 
@@ -61,9 +63,6 @@ braucht einen „sicheren Kontext“.)
 
 ## TODO
 
-- [ ] Rätsel und Hinweise für alle 6 Stationen
-- [ ] Echte Lösungen hashen und eintragen
-- [ ] `weiter`-Texte: wo hängt der nächste Code?
 - [ ] Titel / Farben / evtl. Logo
-- [ ] QR-Codes erzeugen und drucken
+- [ ] QR-Codes drucken und aufhängen
 - [ ] Testlauf mit dem Handy vor Ort

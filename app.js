@@ -36,14 +36,15 @@
     app.innerHTML = `
       <div class="kopf">Station ${st.nr} von ${ANZAHL_STATIONEN}</div>
       <h1>${st.titel}</h1>
-      <div class="karte">${st.text}</div>
+      <div class="karte raetsel"><h2>Wo geht es weiter?</h2>${st.text}</div>
       <div id="hinweise"></div>
       <div id="eingabe"></div>
       <div id="weiter"></div>`;
 
     baueHinweise(st);
 
-    if (st.eingabe) baueEingabe(st);
+    if (st.eingabe && st.eingabe.typ === "auswahl") baueAuswahl(st);
+    else if (st.eingabe) baueEingabe(st);
     else zeigeWeiter(st);
   }
 
@@ -60,7 +61,9 @@
 
     let gezeigt = 0;
     const beschrifte = () => {
-      knopf.textContent = `Hinweis ${gezeigt + 1} von ${liste.length} anzeigen`;
+      knopf.textContent = liste.length === 1
+        ? "Tipp anzeigen"
+        : `Hinweis ${gezeigt + 1} von ${liste.length} anzeigen`;
     };
     beschrifte();
 
@@ -109,7 +112,44 @@
     });
   }
 
+  function baueAuswahl(st) {
+    const box = document.getElementById("eingabe");
+    box.className = "karte";
+    box.innerHTML = `
+      <h2>SuPCIS-Frage für die Kollegen</h2>
+      <p class="frage">${st.eingabe.label}</p>
+      <div class="optionen"></div>
+      <div class="meldung" aria-live="polite"></div>`;
+
+    const liste = box.querySelector(".optionen");
+    const meldung = box.querySelector(".meldung");
+
+    st.eingabe.optionen.forEach((text, i) => {
+      const buchstabe = "ABCDEFGH"[i];
+      const knopf = document.createElement("button");
+      knopf.type = "button";
+      knopf.className = "sekundaer option";
+      knopf.textContent = `${buchstabe}) ${text}`;
+      knopf.addEventListener("click", async () => {
+        const hash = await sha256(st.id + ":" + normalisiere(buchstabe));
+        if (hash === st.eingabe.loesungHash) {
+          meldung.className = "meldung ok";
+          meldung.textContent = "Richtig!";
+          knopf.classList.add("richtig");
+          liste.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          zeigeWeiter(st);
+        } else {
+          meldung.className = "meldung err";
+          meldung.textContent = "Leider falsch – versucht es noch einmal.";
+          knopf.disabled = true;
+        }
+      });
+      liste.append(knopf);
+    });
+  }
+
   function zeigeWeiter(st) {
+    if (!st.weiter) return;
     const box = document.getElementById("weiter");
     box.className = "karte weiter";
     box.innerHTML = `<h2>Weiter geht's</h2>${st.weiter}`;
