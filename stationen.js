@@ -134,3 +134,43 @@ const STATIONEN = [
     weiter: null,
   },
 ];
+
+// ============================================================
+//  Start- und Zielseite (ohne SuPCIS-Frage)
+//    raetsel / hinweise – optional, wie bei den Stationen
+//    punkte             – true = Ergebnis der SuPCIS-Fragen anzeigen
+// ============================================================
+
+const SEITEN = [
+  {
+    id: "k7w3pe",
+    kopf: "Start",
+    titel: "Hilfe, Chaos im Weihnachtslager!",
+    text: `
+      <p>Liebe Wichtel, der Weihnachtsmann hat ein großes Problem: In seinem Lager ist alles durcheinandergeraten. Süßigkeiten und Spielsachen liegen überall im Haus verstreut, und bald ist Weihnachten! Er braucht dringend Hilfe von echten Logistik-Profis. Könnt ihr seinen Auftrag kommissionieren?</p>
+      <h2>So geht’s</h2>
+      <ol>
+        <li>Jedes Wichtel-Team braucht einen Erwachsenen, am besten jemanden, der sich hier im Haus ein bisschen auskennt.</li>
+        <li>Ein Handy mit QR-Scanner (Kamera) muss dabei sein, denn an jeder Station wartet ein QR-Code.</li>
+        <li>Nehmt euch einen Karton, faltet ihn auf und klebt euren Beleg drauf.</li>
+        <li>Die Packliste liegt daneben. Darauf steht, was ihr an jeder Station holen müsst. Nehmt genau so viel, wie draufsteht, zählt nach und hakt ab.</li>
+        <li>An jeder Station verrät euch ein Rätsel, wo es weitergeht.</li>
+        <li>Für die Erwachsenen gibt es nebenbei an jeder Station eine kleine SuPCIS-Frage. Mitraten ist freiwillig.</li>
+      </ol>`,
+    raetsel: "<h2>Euer erstes Rätsel</h2>„Runter geht’s die Treppe, Wichtel, schnell – dort steht ein Baum, der leuchtet hell!“<p><b>Los geht’s, Wichtel!</b></p>",
+    hinweise: ["Großer Weihnachtsbaum unten"],
+    punkte: false,
+  },
+  {
+    id: "z4hm9u",
+    kopf: "Ziel",
+    titel: "Auftrag ausgeliefert!",
+    text: `
+      <p>Geschafft! Dank euch ist im Lager des Weihnachtsmanns wieder Ordnung. Alles ist gezählt, gepackt und bereit für Weihnachten.</p>
+      <p>Der Weihnachtsmann hat sich euren Karton genau angeschaut und ist begeistert: Kein Teil fehlt, nichts ist doppelt. So gute Wichtel hatte er lange nicht! Deshalb hat er im System etwas geändert:</p>
+      <p class="adresse">Lieferadresse geändert<br><b>Empfänger: euer Team</b></p>
+      <p>Dieses Paket gehört euch, ihr dürft es mit nach Hause nehmen.</p>
+      <p>Danke für eure Hilfe und frohe Weihnachten!<br><b>Euer Weihnachtsmann</b></p>`,
+    punkte: true,
+  },
+];

@@ -83,6 +83,12 @@ form input:focus { outline: none; border-color: var(--accent); }
 
 .karte h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--accent); }
 .raetsel { font-size: 1.25rem; }
+.raetsel p { margin: 12px 0 0; font-size: 1.1rem; }
+.text p { margin: 0 0 14px; }
+.text > :last-child { margin-bottom: 0; }
+.text ol { margin: 0; padding-left: 1.4em; }
+.text li { margin-bottom: 8px; }
+.adresse { border: 2px dashed var(--accent); border-radius: 10px; padding: 12px; text-align: center; }
 .frage { margin: 0 0 12px; }
 .option { text-align: left; margin-bottom: 10px; }
 .option.richtig { opacity: 1; background: var(--ok); border-color: var(--ok); color: #fff; }

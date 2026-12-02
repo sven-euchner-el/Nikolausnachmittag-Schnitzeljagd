@@ -19,6 +19,8 @@
   }
 
   if (!id) return zeigeStart();
+  const seite = SEITEN.find((s) => s.id === id);
+  if (seite) return zeigeSeite(seite);
   const station = STATIONEN.find((s) => s.id === id);
   if (!station) return zeigeUnbekannt();
   zeigeStation(station);
@@ -43,6 +45,28 @@
       <div class="karte">
         Diesen Code kennen wir nicht. Bitte scannt den QR-Code noch einmal.
       </div>`;
+  }
+
+  function zeigeSeite(s) {
+    app.innerHTML = `
+      <div class="kopf">${s.kopf}</div>
+      <h1>${s.titel}</h1>
+      <div class="karte text">${s.text}</div>
+      ${s.raetsel ? `<div class="karte raetsel">${s.raetsel}</div>` : ""}
+      <div id="hinweise"></div>
+      <div id="punkte"></div>`;
+
+    baueHinweise(s);
+
+    if (s.punkte) {
+      // Wie an der letzten Station: offene Fragen mit anzeigen.
+      // Wer gar nicht mitgeraten hat, sieht keine Punkte.
+      const anzeigen = () => {
+        if (Object.keys(ladeStand()).length) zeigePunkte({ nr: ANZAHL_STATIONEN });
+      };
+      anzeigen();
+      window.addEventListener("storage", anzeigen);
+    }
   }
 
   function zeigeStation(st) {
