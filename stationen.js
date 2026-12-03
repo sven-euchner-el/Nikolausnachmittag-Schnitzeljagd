@@ -107,7 +107,7 @@ const STATIONEN = [
     nr: 5,
     titel: "WL-05 – Spieleecke",
     text: "„Roter Mantel, Rauschebart – wer hat hier Geschenke für euch aufgespart?“",
-    hinweise: ["Nikolaus neben dem großen Weihnachtsbaum"],
+    hinweise: ["Weihnachtsmann neben dem großen Weihnachtsbaum"],
     ort: "Haupteingang",
     eingabe: {
       label: "Nach dem Spiel werden die Steine gezählt. Wie heißt das Zählen des echten Bestands im Lager?",
@@ -124,7 +124,7 @@ const STATIONEN = [
   {
     id: "xy0t1g",
     nr: 6,
-    titel: "WL-06 – Nikolaus",
+    titel: "WL-06 – Weihnachtsmann",
     text: "„Treppe hoch, wo alles begann – dort packt ihr euren Karton, na dann!“",
     hinweise: ["Packplatz"],
     ort: "1. OG",
@@ -160,7 +160,7 @@ const SEITEN = [
         <li>Jedes Wichtel-Team braucht einen Erwachsenen, am besten jemanden, der sich hier im Haus ein bisschen auskennt.</li>
         <li>Ein Handy mit QR-Scanner (Kamera) muss dabei sein, denn an jeder Station wartet ein QR-Code.</li>
         <li>Nehmt euch einen Karton und klebt euren Beleg drauf.</li>
-        <li>Die Packliste liegt daneben. Darauf steht, was ihr an jeder Station holen müsst. Nehmt genau so viel, wie draufsteht, zählt nach und hakt ab.</li>
+        <li>Die Packliste liegt daneben. Darauf steht, wie viel ihr an jeder Station holen müsst. Nehmt genau so viel, wie draufsteht, zählt nach und hakt ab.</li>
         <li>An jeder Station verrät euch ein Rätsel, wo es weitergeht.</li>
         <li>Für die Erwachsenen gibt es nebenbei an jeder Station eine kleine SuPCIS-Frage. Mitraten ist freiwillig.</li>
       </ol>`,
