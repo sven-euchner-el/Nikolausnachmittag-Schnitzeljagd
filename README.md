@@ -23,12 +23,12 @@ schnitzeljagd/
 | Platz | ID       | URL (nach Veröffentlichung) |
 |-------|----------|-----------------------------|
 | Start | `k7w3pe` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=k7w3pe` |
-| WL-01 | `xy0t1g` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=xy0t1g` |
+| WL-01 | `1zdk3r` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1zdk3r` |
 | WL-02 | `at9pzp` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=at9pzp` |
 | WL-03 | `nwqm7m` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=nwqm7m` |
 | WL-04 | `n28azc` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=n28azc` |
 | WL-05 | `1ufqqk` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1ufqqk` |
-| WL-06 | `1zdk3r` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=1zdk3r` |
+| WL-06 | `xy0t1g` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=xy0t1g` |
 | Ziel  | `z4hm9u` | `https://sven-euchner-el.github.io/Nikolausnachmittag-Schnitzeljagd/?s=z4hm9u` |
 
 > ⚠️ Die IDs stecken in den QR-Codes. Nach dem Drucken nicht mehr ändern.

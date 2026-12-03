@@ -26,20 +26,20 @@ const ANZAHL_STATIONEN = 6;
 
 const STATIONEN = [
   {
-    id: "xy0t1g",
+    id: "1zdk3r",
     nr: 1,
-    titel: "WL-01 – Großer Weihnachtsbaum",
+    titel: "WL-01 – Tischtennisplatte",
     text: "„Jacke, Mütze, Schal und Schuh – hier hängt alles, mit Nummer dazu.“",
     hinweise: ["Garderobe"],
     eingabe: {
-      label: "Woran erkennt SuPCIS jeden Lagerplatz eindeutig?",
+      label: "Der Ball wechselt die Seite. Wie heißt es, wenn Ware von einem Lagerplatz auf einen anderen im selben Lager wandert?",
       typ: "auswahl",
       optionen: [
-        "An seiner Farbe",
-        "An Koordinaten wie Bereich, Gasse, Regal, Fach",
-        "Am Namen des Lageristen",
+        "Umlagerung",
+        "Versand",
+        "Retoure",
       ],
-      loesungHash: "14e60fb279051bb7ab5ff176f83350e6a036f61a3e182e9ddb9fa9c63ab7dbcf",
+      loesungHash: "536aea613d553b6dad32791766278d0f46f3c9b05a7348b3fb3da26764e401ef",
     },
     weiter: null,
   },
@@ -101,8 +101,8 @@ const STATIONEN = [
     id: "1ufqqk",
     nr: 5,
     titel: "WL-05 – Spieleecke",
-    text: "„Pling, plong, der Ball fliegt hin und her – findet den Tisch, das ist nicht schwer.“",
-    hinweise: ["Tischtennisplatte"],
+    text: "„Roter Mantel, Rauschebart – wer hat hier Geschenke für euch aufgespart?“",
+    hinweise: ["Nikolaus neben dem großen Weihnachtsbaum"],
     eingabe: {
       label: "Nach dem Spiel werden die Steine gezählt. Wie heißt das Zählen des echten Bestands im Lager?",
       typ: "auswahl",
@@ -116,20 +116,20 @@ const STATIONEN = [
     weiter: null,
   },
   {
-    id: "1zdk3r",
+    id: "xy0t1g",
     nr: 6,
-    titel: "WL-06 – Tischtennisplatte",
+    titel: "WL-06 – Nikolaus",
     text: "„Treppe hoch, wo alles begann – dort packt ihr euren Karton, na dann!“",
     hinweise: ["Packplatz im 1. Stock"],
     eingabe: {
-      label: "Der Ball wechselt die Seite. Wie heißt es, wenn Ware von einem Lagerplatz auf einen anderen im selben Lager wandert?",
+      label: "Woran erkennt SuPCIS jeden Lagerplatz eindeutig?",
       typ: "auswahl",
       optionen: [
-        "Umlagerung",
-        "Versand",
-        "Retoure",
+        "An seiner Farbe",
+        "An Koordinaten wie Bereich, Gasse, Regal, Fach",
+        "Am Namen des Lageristen",
       ],
-      loesungHash: "536aea613d553b6dad32791766278d0f46f3c9b05a7348b3fb3da26764e401ef",
+      loesungHash: "14e60fb279051bb7ab5ff176f83350e6a036f61a3e182e9ddb9fa9c63ab7dbcf",
     },
     weiter: null,
   },
@@ -157,8 +157,8 @@ const SEITEN = [
         <li>An jeder Station verrät euch ein Rätsel, wo es weitergeht.</li>
         <li>Für die Erwachsenen gibt es nebenbei an jeder Station eine kleine SuPCIS-Frage. Mitraten ist freiwillig.</li>
       </ol>`,
-    raetsel: "<h2>Euer erstes Rätsel</h2>„Runter geht’s die Treppe, Wichtel, schnell – dort steht ein Baum, der leuchtet hell!“<p><b>Los geht’s, Wichtel!</b></p>",
-    hinweise: ["Großer Weihnachtsbaum unten"],
+    raetsel: "<h2>Euer erstes Rätsel</h2>„Runter geht’s die Treppe, das ist nicht schwer – pling, plong, dort fliegt ein Ball hin und her!“<p><b>Los geht’s, Wichtel!</b></p>",
+    hinweise: ["Tischtennisplatte unten"],
     punkte: false,
   },
   {
