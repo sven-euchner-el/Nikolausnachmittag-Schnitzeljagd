@@ -39,7 +39,8 @@ schnitzeljagd/
 Start- und Zieltext stehen in `stationen.js` unter `SEITEN`, die sechs
 Stationen unter `STATIONEN`.
 
-1. In `stationen.js` Titel, Text, Hinweise und `weiter`-Text eintragen.
+1. In `stationen.js` Titel, Text, Hinweise, `ort` und `weiter`-Text eintragen.
+   `hinweise` verrät, was gesucht wird, `ort`, wo es steht.
 2. Lösung festlegen: `tools/hash.html` öffnen, Station wählen, Lösung
    eingeben, Hash kopieren und bei `loesungHash` einfügen.
    Groß-/Kleinschreibung und Leerzeichen am Rand sind egal.

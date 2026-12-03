@@ -11,6 +11,7 @@
 //    titel     – Überschrift
 //    text      – Rätsel zum nächsten Platz, sofort sichtbar (HTML erlaubt)
 //    hinweise  – optionale Tipps, werden einzeln per Knopf aufgedeckt
+//    ort       – wo der nächste Platz ist; eigener Knopf „Auflösung: Ort anzeigen“
 //    eingabe   – null = keine Eingabe nötig
 //                sonst { label, typ: "number" | "text", loesungHash }
 //                oder  { label, typ: "auswahl", optionen: [...], loesungHash }
@@ -31,6 +32,7 @@ const STATIONEN = [
     titel: "WL-01 – Tischtennisplatte",
     text: "„Jacke, Mütze, Schal und Schuh – hier hängt alles, mit Nummer dazu.“",
     hinweise: ["Garderobe"],
+    ort: "1. OG Mitte",
     eingabe: {
       label: "Der Ball wechselt die Seite. Wie heißt es, wenn Ware von einem Lagerplatz auf einen anderen im selben Lager wandert?",
       typ: "auswahl",
@@ -49,6 +51,7 @@ const STATIONEN = [
     titel: "WL-02 – Garderobe",
     text: "„Dünn und rund und süß gefüllt – hier wird der Wichtelhunger gestillt.“",
     hinweise: ["Crêpe-Stand"],
+    ort: "1. OG Küche",
     eingabe: {
       label: "Wie die Garderobenmarke: Mit welcher Nummer erkennt SuPCIS eine Palette oder einen Behälter?",
       typ: "auswahl",
@@ -67,6 +70,7 @@ const STATIONEN = [
     titel: "WL-03 – Crêpe-Stand",
     text: "„Heiß und süß, mit Zimt und Duft – hier steigt Punschdampf in die Luft.“",
     hinweise: ["Punsch-Bar"],
+    ort: "2. OG Mitte",
     eingabe: {
       label: "Hier wird eine Bestellung zubereitet. Wie heißt das Zusammenstellen eines Auftrags im Lager?",
       typ: "auswahl",
@@ -85,6 +89,7 @@ const STATIONEN = [
     titel: "WL-04 – Bar mit Punsch",
     text: "„Wo Würfel rollen und Kinder lachen, kann man die tollsten Spiele machen.“",
     hinweise: ["Spieleecke"],
+    ort: "EG Eingang Spieleecke",
     eingabe: {
       label: "Bevor die Kanne leer ist, wird nachgefüllt. Wie heißt das in SuPCIS für einen Entnahmeplatz?",
       typ: "auswahl",
@@ -103,6 +108,7 @@ const STATIONEN = [
     titel: "WL-05 – Spieleecke",
     text: "„Roter Mantel, Rauschebart – wer hat hier Geschenke für euch aufgespart?“",
     hinweise: ["Nikolaus neben dem großen Weihnachtsbaum"],
+    ort: "Haupteingang",
     eingabe: {
       label: "Nach dem Spiel werden die Steine gezählt. Wie heißt das Zählen des echten Bestands im Lager?",
       typ: "auswahl",
@@ -120,7 +126,8 @@ const STATIONEN = [
     nr: 6,
     titel: "WL-06 – Nikolaus",
     text: "„Treppe hoch, wo alles begann – dort packt ihr euren Karton, na dann!“",
-    hinweise: ["Packplatz im 1. Stock"],
+    hinweise: ["Packplatz"],
+    ort: "1. OG",
     eingabe: {
       label: "Woran erkennt SuPCIS jeden Lagerplatz eindeutig?",
       typ: "auswahl",
@@ -137,7 +144,7 @@ const STATIONEN = [
 
 // ============================================================
 //  Start- und Zielseite (ohne SuPCIS-Frage)
-//    raetsel / hinweise – optional, wie bei den Stationen
+//    raetsel / hinweise / ort – optional, wie bei den Stationen
 //    punkte             – true = Ergebnis der SuPCIS-Fragen anzeigen
 // ============================================================
 
@@ -158,7 +165,8 @@ const SEITEN = [
         <li>Für die Erwachsenen gibt es nebenbei an jeder Station eine kleine SuPCIS-Frage. Mitraten ist freiwillig.</li>
       </ol>`,
     raetsel: "<h2>Euer erstes Rätsel</h2>„Runter geht’s die Treppe, das ist nicht schwer – pling, plong, dort fliegt ein Ball hin und her!“<p><b>Los geht’s, Wichtel!</b></p>",
-    hinweise: ["Tischtennisplatte unten"],
+    hinweise: ["Tischtennisplatte"],
+    ort: "EG",
     punkte: false,
   },
   {

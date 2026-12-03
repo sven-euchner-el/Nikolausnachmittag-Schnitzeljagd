@@ -129,34 +129,34 @@
           : "★ = beim ersten Versuch richtig"}</p>`;
   }
 
+  // Erst der Tipp (was wird gesucht?), dann getrennt davon die Auflösung (wo ist es?)
   function baueHinweise(st) {
     const liste = st.hinweise || [];
-    if (!liste.length) return;
+    if (!liste.length && !st.ort) return;
 
     const box = document.getElementById("hinweise");
-    box.className = "karte";
-    const ausgabe = document.createElement("div");
+    box.className = "karte hinweise";
+
+    liste.forEach((text, i) => {
+      const nr = liste.length > 1 ? ` ${i + 1}` : "";
+      baueAufdecker(box, `Tipp${nr} anzeigen`, text);
+    });
+    if (st.ort) baueAufdecker(box, "Auflösung: Ort anzeigen", `<b>Ort:</b> ${st.ort}`);
+  }
+
+  // Knopf, der beim Antippen durch den Text ersetzt wird
+  function baueAufdecker(box, beschriftung, html) {
     const knopf = document.createElement("button");
+    knopf.type = "button";
     knopf.className = "sekundaer";
-    box.append(knopf, ausgabe);
-
-    let gezeigt = 0;
-    const beschrifte = () => {
-      knopf.textContent = liste.length === 1
-        ? "Tipp anzeigen"
-        : `Hinweis ${gezeigt + 1} von ${liste.length} anzeigen`;
-    };
-    beschrifte();
-
+    knopf.textContent = beschriftung;
     knopf.addEventListener("click", () => {
       const p = document.createElement("p");
       p.className = "hinweis";
-      p.innerHTML = liste[gezeigt];
-      ausgabe.append(p);
-      gezeigt++;
-      if (gezeigt >= liste.length) knopf.remove();
-      else beschrifte();
+      p.innerHTML = html;
+      knopf.replaceWith(p);
     });
+    box.append(knopf);
   }
 
   function baueEingabe(st) {
